@@ -189,6 +189,36 @@ a{color:inherit}
 .jump svg{width:22px;height:22px}
 .jump.nonotice{bottom:20px}
 
+
+/* ---------- Search ---------- */
+.sbtn{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);width:48px;height:48px;border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:transform .15s,background .15s;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sbtn:hover{background:rgba(110,0,42,.92)}.sbtn:active{transform:scale(.92)}.sbtn svg{width:24px;height:24px}
+.search{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;background:linear-gradient(180deg,#a30040,#780029)}
+.search.on{display:flex;animation:fade .18s ease}
+.sbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 10px}
+.sbar .sback{width:44px;height:44px;border-radius:50%;background:var(--glass);display:grid;place-items:center;flex:none}
+.sbar .sback svg{width:24px;height:24px}
+.sbox{flex:1;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border-radius:22px;padding:0 14px;height:44px;min-width:0}
+.sbox svg{width:18px;height:18px;flex:none;opacity:.8}
+.sbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox input::placeholder{color:rgba(255,255,255,.6)}
+.sbox button{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.3);font-size:12px;line-height:22px;display:none}
+.sbox.has button{display:block}
+.sfilters{display:flex;gap:8px;padding:0 14px 8px}
+.sfilters button{padding:6px 14px;border-radius:16px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.sfilters button.on{background:#fff;color:#a30040}
+.scount{padding:2px 18px 8px;font-size:12.5px;color:var(--muted)}
+.sres{flex:1;overflow-y:auto;padding:0 8px 12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sr{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:16px;margin-bottom:2px;transition:background .15s}
+.sr:hover,.sr:focus-visible{background:rgba(255,255,255,.12);outline:0}
+.sr .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:3px}
+.sr .m b{color:#fff;font-weight:700}
+.sr .x{font-size:15px;line-height:1.35;word-break:break-word;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:#ffd54a;color:#2a0010;border-radius:3px;padding:0 1px}
+.smore{display:block;margin:8px auto 4px;padding:9px 20px;border-radius:18px;background:rgba(255,255,255,.18);font-weight:700;font-size:14px}
+.sempty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
+
 /* ---------- Overlays ---------- */
 .ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 .ov.on{display:flex;animation:fade .18s ease}
@@ -243,6 +273,7 @@ a{color:inherit}
 
   <header class="hdr">
     <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 5l-7 7 7 7"/></svg></button>
+    <button class="sbtn" id="sbtn" aria-label="Search in conversation"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="who" id="who" aria-label="Open profile">
       <span class="avatar" id="hdrAvatar"></span>
       <span class="pill"><span id="hdrName"></span><svg><use href="#i-chev"/></svg></span>
@@ -254,6 +285,15 @@ a{color:inherit}
     <div id="list"></div>
   </section>
 
+  <div class="search" id="search" role="dialog" aria-label="Search messages">
+    <div class="sbar">
+      <button class="sback" id="sback" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 5l-7 7 7 7"/></svg></button>
+      <label class="sbox" id="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sinput" type="search" placeholder="Search messages" autocomplete="off" enterkeyhint="search"><button type="button" id="sclear" aria-label="Clear">✕</button></label>
+    </div>
+    <div class="sfilters" id="sfilters"><button data-f="all" class="on">All</button><button data-f="1">You</button><button data-f="0">Glady</button></div>
+    <div class="scount" id="scount">Type a word to search all messages</div>
+    <div class="sres" id="sres"></div>
+  </div>
   <button class="jump" id="jump" aria-label="Jump to latest message"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
   <div class="notice" id="notice"></div>
 </main>
@@ -743,12 +783,103 @@ $('jgo').addEventListener('click', () => {
 
 /* back */
 $('back').addEventListener('click', () => {
+  if ($('search').classList.contains('on')) return window.__closeSearch();
   if (document.querySelector('.ov.on')) return closeAll();
   if (history.length > 1) history.back(); else goLatest(true);
 });
 
 /* footer */
 if (CFG.SHOW_NOTICE) $('notice').textContent = CFG.NOTICE; else { $('notice').remove(); jump.classList.add('nonotice'); }
+
+
+/* =====================  SEARCH  ===================== */
+(function search() {
+  const panel = $('search'), inp = $('sinput'), res = $('sres'), cnt = $('scount');
+  let hits = [], shown = 0, filter = 'all', q = '', timer = 0, lastQ = '';
+  const HAY = new Array(N);
+  const hay = i => HAY[i] !== undefined ? HAY[i] : (HAY[i] = (() => {
+    const m = D[i], sh = m.sh || {};
+    return ((m.t || '') + '\n' + (sh.c || '') + '\n' + (sh.u || '') + '\n' + (sh.l || '')).toLowerCase();
+  })());
+  const who = i => D[i].s === 1 ? 'You' : D[i].s === 0 ? CFG.DISPLAY : (D[i].n || '');
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function snippet(i) {
+    const m = D[i], sh = m.sh || {};
+    let src = m.t || '';
+    if (!hay(i).includes(q) || !src.toLowerCase().includes(q)) src = [sh.c, sh.u, sh.l].filter(x => x && x.toLowerCase().includes(q))[0] || src;
+    const p = src.toLowerCase().indexOf(q);
+    let a = Math.max(0, p - 40), b = Math.min(src.length, p + q.length + 90);
+    let t = (a > 0 ? '…' : '') + src.slice(a, b).replace(/\s+/g, ' ').trim() + (b < src.length ? '…' : '');
+    return esc(t).replace(new RegExp(reEsc(esc(q)), 'gi'), x => `<mark>${x}</mark>`);
+  }
+  function more() {
+    const end = Math.min(hits.length, shown + 60);
+    let h = '';
+    for (let k = shown; k < end; k++) {
+      const i = hits[k];
+      h += `<button class="sr" data-i="${i}"><div class="m"><b>${esc(who(i))}</b><span>${esc(fmtTs(D[i].ts))}</span></div><div class="x">${snippet(i)}</div></button>`;
+    }
+    const old = res.querySelector('.smore'); if (old) old.remove();
+    res.insertAdjacentHTML('beforeend', h); shown = end;
+    if (shown < hits.length) res.insertAdjacentHTML('beforeend', `<button class="smore">Show more (${(hits.length - shown).toLocaleString()} left)</button>`);
+  }
+  function run() {
+    q = inp.value.trim().toLowerCase(); lastQ = q;
+    $('sbox').classList.toggle('has', !!inp.value);
+    res.innerHTML = ''; hits = []; shown = 0;
+    if (!q) { cnt.textContent = 'Type a word to search all messages'; return; }
+    for (let i = N - 1; i >= 0; i--) {            // newest first
+      if (filter !== 'all' && String(D[i].s) !== filter) continue;
+      if (hay(i).includes(q)) hits.push(i);
+    }
+    cnt.textContent = hits.length ? `${hits.length.toLocaleString()} message${hits.length === 1 ? '' : 's'} found` : '';
+    if (!hits.length) res.innerHTML = `<div class="sempty">No messages found for “${esc(inp.value.trim())}”</div>`;
+    else more();
+    res.scrollTop = 0;
+  }
+  function open() { closeAll(); panel.classList.add('on'); inp.focus(); inp.select(); }
+  function close() { panel.classList.remove('on'); inp.blur(); }
+  window.__closeSearch = close;
+
+  function highlightIn(el, term) {
+    if (!term) return;
+    const re = new RegExp(reEsc(term), 'gi');
+    el.querySelectorAll('.bubble, .cap, .un').forEach(node => {
+      const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+      while (w.nextNode()) list.push(w.currentNode);
+      list.forEach(tn => {
+        if (!re.test(tn.nodeValue)) return; re.lastIndex = 0;
+        const span = document.createElement('span');
+        span.innerHTML = esc(tn.nodeValue).replace(new RegExp(reEsc(esc(term)), 'gi'), x => `<mark>${x}</mark>`);
+        tn.replaceWith(span);
+      });
+    });
+  }
+
+  $('sbtn').addEventListener('click', open);
+  $('sback').addEventListener('click', close);
+  $('sclear').addEventListener('click', () => { inp.value = ''; run(); inp.focus(); });
+  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 180); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(timer); run(); } });
+  $('sfilters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    [...$('sfilters').children].forEach(x => x.classList.toggle('on', x === b));
+    run();
+  });
+  res.addEventListener('click', e => {
+    if (e.target.closest('.smore')) { more(); return; }
+    const r = e.target.closest('.sr'); if (!r) return;
+    const i = +r.dataset.i, term = q;
+    close(); jumpTo(i);
+    const el = list.querySelector(`.item[data-i="${i}"]`);
+    if (el) highlightIn(el, term);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && panel.classList.contains('on')) close();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); open(); }
+  });
+})();
 
 /* =====================  START  ===================== */
 renderWindow(Math.max(0, N - CFG.PAGE), N);
